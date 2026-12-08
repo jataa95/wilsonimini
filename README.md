@@ -8,6 +8,9 @@ Next.js 16 site for the painter Wilson Imini. The layout follows the Galleria re
 - `/about`: portraits, bio, statement, press
 - `/contact`: Instagram (and email, once one is set)
 
+## Images
+The Vercel image optimiser is always bypassed (`images.unoptimized: true` in `next.config.ts`), so files are served exactly as they are in `src/assets/`. Resize and compress any new image before adding it (max 1600 × 2000 px, JPEG quality around 84).
+
 ## Editing content
 All copy and image references are in `src/content/works.ts` and `src/content/site.ts`. Images live in `src/assets/`, resized to a maximum of 1600 × 2000 px.
 

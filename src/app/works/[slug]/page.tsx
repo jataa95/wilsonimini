@@ -36,7 +36,6 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
               alt={`${work.title} by Wilson Imini`}
               placeholder="blur"
               preload
-              quality={85}
               sizes="(max-width: 860px) 100vw, 60vw"
             />
           </figure>
