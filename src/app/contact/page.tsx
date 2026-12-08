@@ -8,7 +8,7 @@ export default function ContactPage() {
     <>
       <section className="page-title wrap">
         <p className="eyebrow">Acquisitions · Commissions · Exhibitions</p>
-        <h1 className="display">Contact</h1>
+        <h1 className="display"><span>Contact</span></h1>
         <p>For available works, commissions, exhibitions and press, reach out directly.</p>
       </section>
       <section className="wrap contact-list" style={{ marginBottom: "clamp(4rem, 10vw, 8rem)" }}>

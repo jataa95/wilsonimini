@@ -8,6 +8,9 @@ Next.js 16 site for the painter Wilson Imini. The layout follows the Galleria re
 - `/about`: portraits, bio, statement, press
 - `/contact`: Instagram (and email, once one is set)
 
+## Hero video
+`public/video/hero.mp4` and `hero.webm` (plus `poster.jpg`) are a 29-second loop of slow zooms across seven paintings, made with ffmpeg from the images in `src/assets/`. To use footage of the artist instead, replace all three files and keep the same names. Keep the video short and muted, at about 3 MB or less.
+
 ## Images
 The Vercel image optimiser is always bypassed (`images.unoptimized: true` in `next.config.ts`), so files are served exactly as they are in `src/assets/`. Resize and compress any new image before adding it (max 1600 × 2000 px, JPEG quality around 84).
 

@@ -11,7 +11,7 @@ export default function AboutPage() {
     <>
       <section className="page-title wrap">
         <p className="eyebrow">The artist</p>
-        <h1 className="display">About</h1>
+        <h1 className="display"><span>About</span></h1>
       </section>
 
       <section className="wrap about-grid" style={{ paddingBottom: "clamp(4rem, 10vw, 8rem)" }}>

@@ -11,13 +11,13 @@ export default function WorksPage() {
     <>
       <section className="page-title wrap">
         <p className="eyebrow">{works.length} works</p>
-        <h1 className="display">Works</h1>
+        <h1 className="display"><span>Works</span></h1>
         <p>Paintings on canvas and paper. Select a work for details, statements and close-ups.</p>
       </section>
       <section className="wrap" style={{ paddingBottom: "clamp(4rem, 10vw, 8rem)" }}>
         <div className="grid">
           {works.map((w, i) => (
-            <Reveal key={w.slug} delay={(i % 3) * 120}>
+            <Reveal key={w.slug} className="reveal-clip" delay={(i % 3) * 120}>
               <WorkCard work={w} index={i} />
             </Reveal>
           ))}

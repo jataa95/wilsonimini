@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cta } from "@/components/Cta";
+import { Reveal } from "@/components/Reveal";
 import { getWork, works } from "@/content/works";
 
 export function generateStaticParams() {
@@ -28,9 +29,9 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
 
   return (
     <>
-      <section className="section wrap work" style={{ paddingTop: "clamp(2rem, 5vw, 4rem)" }}>
+      <section className="section wrap work">
         <div className="plates">
-          <figure>
+          <figure className="plate-cover">
             <Image
               src={work.cover}
               alt={`${work.title} by Wilson Imini`}
@@ -40,7 +41,7 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
             />
           </figure>
           {work.plates.map((p, k) => (
-            <figure key={k}>
+            <Reveal as="figure" key={k} className="reveal-clip">
               <Image
                 src={p.src}
                 alt={`${work.title}${p.caption ? `, ${p.caption.toLowerCase()}` : ""}`}
@@ -48,7 +49,7 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
                 sizes="(max-width: 860px) 100vw, 60vw"
               />
               {p.caption && <figcaption className="eyebrow">{p.caption}</figcaption>}
-            </figure>
+            </Reveal>
           ))}
         </div>
 

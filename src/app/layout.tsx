@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Preloader } from "@/components/Preloader";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const display = Anton({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -20,6 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
+        <Preloader />
+        <SmoothScroll />
+        <Cursor />
+        <div className="grain" aria-hidden />
         <Header />
         <main>{children}</main>
         <Footer />
