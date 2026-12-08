@@ -15,7 +15,10 @@ export default function Home() {
 
   return (
     <>
-      <Hero description={site.description} />
+      <Hero
+        description="Red-skinned figures tangled in veins, eyes and branches — portraits about love, honesty and the quiet wars between people."
+        cards={works.slice(0, 9).map((w) => ({ src: w.cover, title: w.title, href: `/works/${w.slug}` }))}
+      />
 
       <section className="section wrap intro">
         <p className="eyebrow">( Statement )</p>

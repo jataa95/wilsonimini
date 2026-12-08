@@ -1,93 +1,116 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { site } from "@/content/site";
 
-const NAME = ["Wilson", "Imini"];
+type Card = { src: StaticImageData; title: string; href: string };
 
-export function Hero({ description }: { description: string }) {
-  const ref = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+const NAME = "Wilson Imini";
+
+/**
+ * Hero after the Patrick Jane reference: centred serif name, mono strapline,
+ * and a slowly turning 3D ring of works (one card plays the studio reel).
+ */
+export function Hero({ description, cards }: { description: string; cards: Card[] }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const n = cards.length + 1; // +1 for the video card
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      videoRef.current?.pause();
+    const section = sectionRef.current;
+    const ring = ringRef.current;
+    if (!section || !ring) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let angle = 0;
+    let speed = 0.12; // deg per frame at rest
+    let lastY = window.scrollY;
+    let hover = false;
+    let raf = 0;
+
+    const tick = () => {
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+      // Scrolling spins the ring faster; it eases back to its resting speed.
+      const target = (hover ? 0.03 : 0.12) + Math.min(Math.abs(dy) * 0.08, 3);
+      speed += (target - speed) * 0.08;
+      angle -= speed;
+      ring.style.transform = `rotateX(-6deg) rotateY(${angle}deg)`;
+      const p = Math.min(Math.max(y / section.offsetHeight, 0), 1);
+      section.style.setProperty("--p", p.toFixed(4));
+      raf = requestAnimationFrame(tick);
+    };
+
+    if (reduce) {
+      ring.style.transform = "rotateX(-6deg)";
+      ring.querySelector("video")?.pause();
       return;
     }
-    let raf = 0;
-    const update = () => {
-      const p = Math.min(Math.max(window.scrollY / el.offsetHeight, 0), 1);
-      el.style.setProperty("--p", p.toFixed(4));
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const enter = () => (hover = true);
+    const leave = () => (hover = false);
+    ring.addEventListener("pointerenter", enter);
+    ring.addEventListener("pointerleave", leave);
+    raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
+      ring.removeEventListener("pointerenter", enter);
+      ring.removeEventListener("pointerleave", leave);
     };
   }, []);
 
-  let n = 0;
   return (
-    <section ref={ref} className="hero">
-      <div className="hero-media" aria-hidden>
-        <video
-          ref={videoRef}
-          className="hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/video/poster.jpg"
-        >
-          <source src="/video/hero.webm" type="video/webm" />
-          <source src="/video/hero.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-shade" />
-      </div>
-
-      <div className="hero-top wrap">
-        <p className="eyebrow hero-fade" style={{ "--d": "1.5s" } as React.CSSProperties}>
-          Painter — Oil on canvas &amp; paper
+    <section ref={sectionRef} className="hero">
+      <div className="hero-info" aria-label="Studio details">
+        <p className="hero-fade" style={{ "--d": "1.4s" } as React.CSSProperties}>
+          <span className="mono muted">Independent painter</span>
+          <span className="mono">Oil on canvas &amp; paper</span>
         </p>
-        <p className="eyebrow hero-fade" style={{ "--d": "1.6s" } as React.CSSProperties}>
-          Portfolio ©{new Date().getFullYear()}
+        <p className="hero-fade" style={{ "--d": "1.5s" } as React.CSSProperties}>
+          <span className="mono muted">Enquiries</span>
+          <a className="mono" href={site.instagram} target="_blank" rel="noreferrer">
+            Instagram {site.instagramHandle}
+          </a>
         </p>
       </div>
 
-      <div className="hero-bottom wrap">
-        <h1 className="hero-title display" aria-label="Wilson Imini">
-          {NAME.map((word, w) => (
-            <span key={word} className={`hero-word ${w === 1 ? "r" : ""}`} aria-hidden>
-              {word.split("").map((ch) => (
-                <span key={n} className="char" style={{ "--c": n++ } as React.CSSProperties}>
-                  {ch}
-                </span>
-              ))}
-            </span>
-          ))}
-        </h1>
-        <div className="hero-meta">
-          <p className="hero-fade" style={{ "--d": "1.7s" } as React.CSSProperties}>
-            {description}
-          </p>
-          <Link href="/works" className="hero-cta hero-fade" style={{ "--d": "1.8s" } as React.CSSProperties}>
-            <span>View the works</span>
-            <span className="hero-cta-arrow" aria-hidden>→</span>
-          </Link>
-          <span className="scroll-cue hero-fade" style={{ "--d": "1.9s" } as React.CSSProperties} aria-hidden>
-            <span className="eyebrow">Scroll</span>
-            <span className="scroll-line" />
+      <h1 className="hero-name" aria-label={NAME}>
+        {NAME.split("").map((ch, i) => (
+          <span key={i} className="hero-ch" style={{ "--c": i } as React.CSSProperties} aria-hidden>
+            {ch === " " ? " " : ch}
           </span>
+        ))}
+      </h1>
+
+      <p className="hero-strap mono hero-fade" style={{ "--d": "1.9s" } as React.CSSProperties}>
+        {description}
+      </p>
+
+      <div className="ring-stage hero-fade" style={{ "--d": "1.6s" } as React.CSSProperties}>
+        <div ref={ringRef} className="ring" style={{ "--n": n } as React.CSSProperties}>
+          <div className="ring-card" style={{ "--i": 0 } as React.CSSProperties}>
+            <video autoPlay muted loop playsInline preload="metadata" poster="/video/poster.jpg" aria-hidden>
+              <source src="/video/hero.webm" type="video/webm" />
+              <source src="/video/hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+          {cards.map((c, i) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="ring-card"
+              style={{ "--i": i + 1 } as React.CSSProperties}
+              data-cursor="View"
+              aria-label={c.title}
+            >
+              <Image src={c.src} alt="" sizes="(max-width: 760px) 11rem, 17rem" preload={i < 2} />
+            </Link>
+          ))}
         </div>
       </div>
+
     </section>
   );
 }
