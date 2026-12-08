@@ -89,6 +89,7 @@ export function Hero({ description, cards }: { description: string; cards: Card[
       </p>
 
       <div className="ring-stage hero-fade" style={{ "--d": "1.6s" } as React.CSSProperties}>
+        <div className="ring-pull">
         <div ref={ringRef} className="ring" style={{ "--n": n } as React.CSSProperties}>
           <div className="ring-card" style={{ "--i": 0 } as React.CSSProperties}>
             <video autoPlay muted loop playsInline preload="metadata" poster="/video/poster.jpg" aria-hidden>
@@ -108,6 +109,7 @@ export function Hero({ description, cards }: { description: string; cards: Card[
               <Image src={c.src} alt="" sizes="(max-width: 760px) 11rem, 17rem" preload={i < 2} />
             </Link>
           ))}
+        </div>
         </div>
       </div>
 

@@ -27,7 +27,7 @@ export const site = {
     "The work moves between portraiture and allegory — breadwinners, lovers and makers caught between what they show and what they carry.",
   ],
   statement:
-    "I see a real gender war happening underneath, silently eating down everyone’s effort to the world. It’s been going on for years. It has made love and emotion part of the luxury category — and without love there can’t be love.",
+    "Every painting begins with a feeling before it has a shape. Colour gives it a pulse, the figure gives it a face, and the branches carry whatever cannot be said out loud. The work asks for slow looking — to stay with a face long enough to find something of yourself in it.",
   portraits: [portrait1, portrait2],
   faces: [face1, face2],
   press: [

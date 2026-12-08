@@ -29,8 +29,8 @@ export default function AboutPage() {
 
       <section className="section wrap rule">
         <Reveal className="statement">
-          <p className="eyebrow">In the artist&rsquo;s words</p>
-          <blockquote>{site.statement}</blockquote>
+          <p className="eyebrow">Statement</p>
+          <p className="statement-text">{site.statement}</p>
         </Reveal>
       </section>
 

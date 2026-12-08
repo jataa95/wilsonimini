@@ -10,10 +10,10 @@ export function Footer() {
       <div className="footer-row">
         <span className="eyebrow">© {new Date().getFullYear()} {site.name}</span>
         <nav className="footer-nav eyebrow" aria-label="Footer">
-          <Link href="/works">Works</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
-          <a href={site.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
+          <Link href="/works">Works <span aria-hidden>→</span></Link>
+          <Link href="/about">About <span aria-hidden>→</span></Link>
+          <Link href="/contact">Contact <span aria-hidden>→</span></Link>
+          <a href={site.instagram} target="_blank" rel="noreferrer">Instagram <span aria-hidden>↗</span></a>
         </nav>
       </div>
     </footer>
